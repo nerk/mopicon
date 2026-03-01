@@ -132,7 +132,7 @@ class _BusyWrapperState extends State<BusyWrapper> with TickerProviderStateMixin
           widget.child,
           Opacity(
             opacity: opacity,
-            child: ModalBarrier(dismissible: false, color: preferences.theme.data.dialogBackgroundColor),
+            child: ModalBarrier(dismissible: false, color: preferences.theme.data.dialogTheme.backgroundColor),
           ),
           FadeTransition(
             opacity: _busyAnimation,

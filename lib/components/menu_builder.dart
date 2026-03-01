@@ -71,7 +71,7 @@ class MenuBuilder<T extends Object> {
   }
 
   MenuBuilder<T> addSettingsMenuItem(String label) {
-    void settings(_, __, ___) {
+    void settings(_, _, _) {
       Globals.applicationRoutes.gotoSettings();
     }
 
@@ -79,7 +79,7 @@ class MenuBuilder<T extends Object> {
   }
 
   MenuBuilder<T> addHelpMenuItem(String label) {
-    void help(_, __, ___) {
+    void help(_, _, _) {
       Globals.applicationRoutes.gotoAbout();
     }
 
@@ -118,7 +118,7 @@ class MenuBuilder<T extends Object> {
     return const SizedBox();
   }
 
-  bool _shouldEnable(value) {
+  bool _shouldEnable(dynamic value) {
     if (value == null) {
       return false;
     }

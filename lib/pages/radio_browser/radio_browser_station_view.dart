@@ -35,7 +35,7 @@ class RadioBrowserStationListView extends StatelessWidget {
   final SelectionModeChangedNotifier selectionModeChangedNotifier;
   final void Function(radio.Station item, int index)? onTap;
 
-  var selectedPositions = SelectedItemPositions();
+  final selectedPositions = SelectedItemPositions();
   final preferences = GetIt.instance<PreferencesController>();
 
   RadioBrowserStationListView(
@@ -45,7 +45,7 @@ class RadioBrowserStationListView extends StatelessWidget {
     this.onTap, {
     super.key,
   }) {
-    selectedPositions = selectionChangedNotifier.value.clone();
+    selectedPositions.positions = selectionChangedNotifier.value.positions;
   }
 
   // Returns a widget that displays the station's favicon or a checkmark if the station is selected.
@@ -82,7 +82,7 @@ class RadioBrowserStationListView extends StatelessWidget {
         selectionChangedNotifier.value = selectedPositions.clone();
         selectionModeChangedNotifier.value = selectedPositions.isEmpty ? SelectionMode.off : SelectionMode.on;
       } else {
-        selectedPositions = SelectedItemPositions();
+        selectedPositions.clearAll();
         selectionChangedNotifier.value = SelectedItemPositions();
         selectionModeChangedNotifier.value = SelectionMode.off;
         if (onTap != null) {

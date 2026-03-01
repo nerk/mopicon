@@ -39,7 +39,7 @@ class ImageUtils {
     );
   }
 
-  static Widget resize(image, double width, double height) {
+  static Widget resize(dynamic image, double width, double height) {
     return SizedBox.fromSize(
       size: Size(width, height), // Image radius
       child: image,

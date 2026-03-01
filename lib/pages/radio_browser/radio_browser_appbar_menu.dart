@@ -33,7 +33,7 @@ class RadioBrowserAppBarMenu extends StatelessWidget {
   const RadioBrowserAppBarMenu(this.numberTracks, this.controller, {super.key});
 
   // Called when the user selects the "Select All" menu item.
-  void _selectAll(BuildContext context, _, __) async {
+  void _selectAll(BuildContext context, _, _) async {
     controller.notifySelectAll(numberTracks);
   }
 
